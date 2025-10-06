@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end; /* letras y botón al fondo */
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Contenedor de letras sin efecto bokeh */
+#lyrics-container {
+  position: relative;
+  z-index: 2;
+  background: transparent; /* sin fondo ni transparencia */
+  padding: 15px 20px;
+  margin-bottom: 80px;
+  color: #fff;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  border-radius: 12px;
+  max-width: 90%;
+  text-shadow: none; /* quita el resplandor */
+}
+
+/* Botón centrado sin efecto bokeh */
+button {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 40px;
+  padding: 15px 40px;
+  font-size: clamp(16px, 5vw, 22px);
+  border: none;
+  border-radius: 12px;
+  background: #ff5fa2; /* color plano */
+  color: white;
+  cursor: pointer;
+  box-shadow: none; /* elimina sombra */
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ff79b5; /* solo cambio de color plano */
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* RESPONSIVE CELULARES */
+@media (max-width: 600px) {
+  #lyrics-container {
+    font-size: 18px;
+    padding: 12px 15px;
+    margin-bottom: 70px;
+    text-shadow: 0 0 6px #ff5fa2, 0 0 12px #ff5fa2;
+  }
+
+  button {
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 280px;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  #lyrics-container {
+    font-size: 16px;
+    padding: 10px 12px;
+    margin-bottom: 60px;
+  }
+
+  button {
+    font-size: 16px;
+    padding: 12px 25px;
+    width: 85%;
+    margin-bottom: 25px;
+  }
+}
